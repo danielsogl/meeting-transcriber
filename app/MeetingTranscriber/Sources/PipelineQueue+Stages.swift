@@ -243,7 +243,7 @@ extension PipelineQueue {
             // output is coming back through the microphone, and the merge below
             // has no dedup, so every affected utterance lands in the transcript
             // twice.
-            await handleEchoBleed(
+            await warnIfEchoBleed(
                 jobID: ctx.jobID, appURL: app16k, micURL: mic16k, micDelay: ctx.micDelay,
             )
 

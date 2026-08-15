@@ -230,6 +230,13 @@ struct MeetingTranscriberApp: App {
 
         Window("Record App", id: "record-app") {
             AppPickerView(
+                appsProvider: SystemRunningAppsProvider(),
+                // The controller's wide predicate, not `appState.isManualRecording`.
+                // That one is loop-only for the menu bar's Stop item, and it is
+                // false for the whole in-flight window — which is exactly when
+                // this picker is reachable, since the menu still offers Record
+                // App while no loop exists yet.
+                startWouldBeRefused: appState.watching.isManualRecording,
                 onStartRecording: { pid, appName, title in
                     appState.watching.startManualRecording(pid: pid, appName: appName, title: title)
                     closeWindow(id: "record-app")
